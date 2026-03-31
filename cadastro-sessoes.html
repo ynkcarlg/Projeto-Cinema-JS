@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Sessões</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-4">
+        <h2>Criar Sessão</h2>
+        <form id="formSessao" class="card p-4 shadow-sm">
+            <div class="mb-3">
+                <label>Filme</label>
+                <select id="selFilme" class="form-select" required></select>
+            </div>
+            <div class="mb-3">
+                <label>Sala</label>
+                <select id="selSala" class="form-select" required></select>
+            </div>
+            <div class="mb-3">
+                <label>Data e Hora</label>
+                <input type="datetime-local" id="dataHora" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label>Preço</label>
+                <input type="number" id="preco" step="0.01" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Salvar Sessão</button>
+            <a href="index.html" class="btn btn-link">Voltar</a>
+        </form>
+    </div>
+    <script>
+        window.onload = () => {
+            const filmes = JSON.parse(localStorage.getItem('filmes') || '[]');
+            const salas = JSON.parse(localStorage.getItem('salas') || '[]');
+            const fSelect = document.getElementById('selFilme');
+            const sSelect = document.getElementById('selSala');
+
+            filmes.forEach(f => fSelect.innerHTML += `<option value="${f.id}">${f.titulo}</option>`);
+            salas.forEach(s => sSelect.innerHTML += `<option value="${s.id}">${s.nome}</option>`);
+        };
+
+        document.getElementById('formSessao').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const sessoes = JSON.parse(localStorage.getItem('sessoes') || '[]');
+            const novaSessao = {
+                id: Date.now(),
+                filmeId: document.getElementById('selFilme').value,
+                salaId: document.getElementById('selSala').value,
+                dataHora: document.getElementById('dataHora').value,
+                preco: document.getElementById('preco').value
+            };
+            sessoes.push(novaSessao);
+            localStorage.setItem('sessoes', JSON.stringify(sessoes));
+            alert('Sessão agendada!');
+        });
+    </script>
+</body>
+</html>
